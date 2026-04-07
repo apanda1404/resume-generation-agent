@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Generation Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">AI Resume Generation Agent</p>
+        <h1>Turn a base resume into a job-targeted version you can download.</h1>
+        <p class="lede">
+          Upload your current resume, paste the job requirements, and generate a tailored
+          resume in Word or PDF format.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="resume-form" class="resume-form">
+          <label class="field">
+            <span>Base Resume File</span>
+            <input
+              id="resumeFile"
+              name="resumeFile"
+              type="file"
+              accept=".pdf,.docx,.txt,.md"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Job Requirements / Job Details</span>
+            <textarea
+              id="jobDetails"
+              name="jobDetails"
+              rows="12"
+              placeholder="Paste the job description, key responsibilities, required skills, and any hiring notes here..."
+              required
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>Download Format</span>
+            <select id="outputFormat" name="outputFormat">
+              <option value="docx">Word (.docx)</option>
+              <option value="pdf">PDF (.pdf)</option>
+            </select>
+          </label>
+
+          <button id="generateBtn" class="generate-btn" type="submit">
+            Generate Updated Resume
+          </button>
+        </form>
+
+        <div id="status" class="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
